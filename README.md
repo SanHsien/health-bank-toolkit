@@ -61,3 +61,7 @@ CI 在 Ubuntu 與 Windows 上執行（不設 `PYTHONUTF8`，確保 Windows 終�
 ## 授權
 
 [MIT](LICENSE)
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
