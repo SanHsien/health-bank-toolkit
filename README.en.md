@@ -2,6 +2,10 @@ English · [繁體中文](README.md)
 
 # health-bank-toolkit
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/SanHsien)
+
 Converts the HTML exported from "My Health Bank" (健康存摺) in Taiwan's NHI Express app (健保快易通) into de-identified, structured JSON, **offline on your own machine**. The JSON can then be given to an AI to produce an interactive dashboard or a PDF health report.
 
 - Uses only the Python standard library; no network access and no packages to install

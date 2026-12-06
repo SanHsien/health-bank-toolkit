@@ -2,6 +2,10 @@
 
 # health-bank-toolkit
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/SanHsien)
+
 把健保快易通「健康存摺」匯出的 HTML，**在本機離線**轉成脫敏後的結構化 JSON，再交給 AI 產出互動儀表板或 PDF 健康報告。
 
 - 只用 Python 標準庫，不連網、不需要安裝套件
