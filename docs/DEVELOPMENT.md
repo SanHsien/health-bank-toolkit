@@ -13,7 +13,7 @@ python -m unittest discover -s tests
 
 | 步驟 | 與 CI 對照 |
 | :--- | :--- |
-| 單元測試（含 `tests/test_published_content.py`：已發布內容不得出現身分證字號或電話格式、必須保留免責聲明） | `CI` 的 Ubuntu／Windows 兩個 job |
+| 單元測試（含 `tests/test_published_content.py`：已發布內容不得出現身分證字號或電話格式、必須保留免責聲明） | `CI` 的 Windows job |
 | 靜態安全分析 | `CodeQL` workflow |
 
 驗證與 `git commit` 用 `&&` 串接，不用 `;`。

@@ -56,7 +56,7 @@ python tools/health_bank_parser.py <匯出資料夾｜單一 HTML｜ZIP> <輸出
 python -m unittest discover -s tests
 ```
 
-CI 在 Ubuntu 與 Windows 上執行（不設 `PYTHONUTF8`，確保 Windows 終端也不會因編碼出錯）。
+CI 在 Windows 上執行（不設 `PYTHONUTF8`，確保 Windows 終端也不會因編碼出錯）。
 
 ## 來源
 
