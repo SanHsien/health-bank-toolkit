@@ -543,6 +543,22 @@ class TestOtherCategories(unittest.TestCase):
         self.assertEqual(anonymize_text("BC0123456789X"), "BC0123456789X")
         self.assertEqual(anonymize_text("電話 02-23456789"), "電話 [PHONE_REDACTED]")
 
+    def test_bank_account_numbers_leave_no_digits(self):
+        # 舊規則把前半當市話，輸出「[PHONE_REDACTED]-9012」
+        for raw in ("012-1234-5678-9012", "012 1234 5678 9012", "700-0001234-5678901", "812-20-123456-7890"):
+            self.assertEqual(anonymize_text("匯款 " + raw), "匯款 [ACCOUNT_REDACTED]", raw)
+        for raw in ("帳號：00012345678901", "帳號 1234 5678 90", "退費帳戶：123-456-78901"):
+            out = anonymize_text(raw)
+            self.assertIn("[ACCOUNT_REDACTED]", out, raw)
+            self.assertNotRegex(out, r"\d", raw)
+
+    def test_bank_account_rule_leaves_other_numbers_alone(self):
+        self.assertEqual(anonymize_text("0912-345-678"), "[PHONE_REDACTED]")
+        self.assertEqual(anonymize_text("070-1234-5678"), "[PHONE_REDACTED]")
+        self.assertEqual(anonymize_text("049-222-1234"), "[PHONE_REDACTED]")
+        for raw in ("血壓 120-80-72", "120 80 72 98", "113-01-02", "檢驗 150 1200 3000 4500"):
+            self.assertEqual(anonymize_text(raw), raw)
+
     def test_nested_and_unclosed_markup(self):
         html = (
             "<table><tr><td>" + table([["接種日期", "疫苗中文名稱", "醫事機構名稱"], ["111/1/1", "疫苗甲", "診所乙"]])

@@ -323,6 +323,19 @@ def anonymize_text(text: str, addresses: bool = True) -> str:
         text,
     )
 
+    #    銀行帳號要在電話規則之前：否則「012-1234-5678-9012」的前半會被當成市話，留下末 4 碼沒遮
+    #    有「帳號」標籤時不看格式；沒有標籤時，只認 3 碼銀行代碼開頭、分成三組以上、總共 12～17 碼
+    text = re.sub(
+        r"((?:帳號|帳戶|帳戶號碼)\s*[:：#]?\s*)\d(?:[\s\-]?\d){7,18}(?![0-9])",
+        r"\1[ACCOUNT_REDACTED]",
+        text,
+    )
+    text = re.sub(
+        r"(?<![A-Za-z0-9+\-])(?:\d{3}(?:-\d{2,7}){2,4}|0\d{2}(?: \d{3,7}){2,4})(?![0-9\-])",
+        lambda m: "[ACCOUNT_REDACTED]" if 12 <= sum(c.isdigit() for c in m.group(0)) <= 17 else m.group(0),
+        text,
+    )
+
     # 2. 手機與室內電話（前面緊接英數字的是藥品／醫囑代碼的一部分，例如 AC0xxxxxxx，不是電話）
     text = re.sub(r"(?<![A-Za-z0-9])(?:\+886[-\s.]?0?|0)9\d{2}[-\s.]?\d{3}[-\s.]?\d{3}", "[PHONE_REDACTED]", text)
     text = re.sub(r"(?<![A-Za-z0-9])\(0\d{1,2}\)\s?\d{3,4}[-\s]?\d{3,4}", "[PHONE_REDACTED]", text)
